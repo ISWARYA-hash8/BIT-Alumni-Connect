@@ -24,7 +24,82 @@ A centralized web-based platform designed to manage alumni data, enhance network
 * **Authentication:** Google OAuth 2.0
 
 ---
-
+##  COMPLETE SYSTEM FLOW (Comprehensive)
+ 
+```mermaid
+graph TD
+    Start([👤 User Access]) --> OAuth{Google OAuth<br/>Login}
+    OAuth -->|User Authenticates| Validate[Validate Token<br/>Spring Boot API]
+    Validate --> RoleCheck{Check User<br/>Role}
+    
+    RoleCheck -->|Admin| AdminDash["🔐 Admin Dashboard<br/>Analytics & Management"]
+    RoleCheck -->|Alumni| AlumniDash["👥 Alumni Dashboard<br/>Network & Engagement"]
+    
+    %% ADMIN FLOW
+    AdminDash --> AdminOptions["Admin Functions"]
+    AdminOptions --> CSV["📤 CSV Upload<br/>Alumni Records"]
+    AdminOptions --> ManageAlumni["✏️ Manage Alumni<br/>Edit/Delete Records"]
+    AdminOptions --> CreateEvents["📅 Create Events<br/>Networking Sessions"]
+    AdminOptions --> Reports["📊 View Reports<br/>Analytics & Stats"]
+    
+    CSV --> ProcessCSV["Parse & Validate<br/>Check Duplicates"]
+    ManageAlumni --> UpdateDB["Update MySQL<br/>Cache in Redis"]
+    CreateEvents --> EventDB["Store Event<br/>Send Notifications"]
+    Reports --> Analytics["Generate Reports<br/>User Engagement Metrics"]
+    
+    %% ALUMNI FLOW
+    AlumniDash --> AlumniOptions["Alumni Functions"]
+    AlumniOptions --> ViewProfile["👤 View Profile<br/>Personal Information"]
+    AlumniOptions --> BrowseDir["🔍 Browse Directory<br/>Search Alumni"]
+    AlumniOptions --> Mentorship["🤝 Mentorship<br/>Request/Mentor"]
+    AlumniOptions --> Events["📅 Events<br/>RSVP & Participate"]
+    AlumniOptions --> Community["💬 Community<br/>Posts & Comments"]
+    
+    ViewProfile --> ProfileDB["Fetch from Cache<br/>or Database"]
+    BrowseDir --> SearchDB["Search with Filters<br/>Pagination"]
+    Mentorship --> MentorDB["Create Request<br/>Send Notification"]
+    Events --> EventReg["Register for Event<br/>Add to RSVP"]
+    Community --> PostDB["Create/Read Posts<br/>Comments & Likes"]
+    
+    %% BACKEND LAYER
+    ProcessCSV --> Backend["⚙️ Spring Boot Backend<br/>Business Logic & API"]
+    UpdateDB --> Backend
+    EventDB --> Backend
+    Analytics --> Backend
+    ProfileDB --> Backend
+    SearchDB --> Backend
+    MentorDB --> Backend
+    EventReg --> Backend
+    PostDB --> Backend
+    
+    %% DATA LAYER
+    Backend --> Cache["💾 Redis Cache<br/>Session & Data Caching"]
+    Backend --> Database["🗄️ MySQL Database<br/>Persistent Storage"]
+    
+    Cache --> Refresh["Fast Retrieval<br/>TTL Management"]
+    Database --> CRUD["CREATE/READ/UPDATE<br/>DELETE Operations"]
+    
+    Refresh --> Response["📤 Response to<br/>Frontend"]
+    CRUD --> Response
+    
+    Response --> FrontEnd["⚛️ React Frontend<br/>Render UI"]
+    FrontEnd --> End([✅ User Views Data])
+    
+    style Start fill:#e1f5ff
+    style OAuth fill:#fff3e0
+    style Validate fill:#f3e5f5
+    style RoleCheck fill:#ffebee
+    style AdminDash fill:#e8f5e9
+    style AlumniDash fill:#fce4ec
+    style Backend fill:#ede7f6
+    style Cache fill:#c8e6c9
+    style Database fill:#ffcdd2
+    style Response fill:#b3e5fc
+    style FrontEnd fill:#fff9c4
+    style End fill:#c8e6c9
+```
+ 
+---
 ## ⚙️ Project Setup
 
 ### 🔹 1. Clone Repository
